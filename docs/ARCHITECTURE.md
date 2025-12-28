@@ -9,12 +9,12 @@ Nasdaq AI-Quant Agent System 采用**多智能体协作架构**，基于 LangGra
 ```mermaid
 graph TB
     subgraph "表现层 Presentation Layer"
-        CLI[命令行界面<br/>CLI Interface]
+        CLI[命令行界面 CLI Interface]
     end
     
     subgraph "编排层 Orchestration Layer"
-        Graph[LangGraph 工作流引擎<br/>Workflow Engine]
-        State[状态管理器<br/>State Manager]
+        Graph[LangGraph 工作流引擎 Workflow Engine]
+        State[状态管理器 State Manager]
     end
     
     subgraph "业务层 Business Layer"
@@ -25,19 +25,19 @@ graph TB
     end
     
     subgraph "服务层 Service Layer"
-        LLM[AI 服务<br/>Google Gemini]
-        Fallback[备用引擎<br/>Rule Engine]
+        LLM[AI 服务 Google Gemini]
+        Fallback[备用引擎 Rule Engine]
     end
     
     subgraph "工具层 Tool Layer"
         Yahoo[Yahoo Finance API]
         Tavily[Tavily Search API]
-        Calc[计算模块<br/>RSI/MA/etc]
+        Calc[计算模块 RSI/MA/etc]
     end
     
     subgraph "数据层 Data Layer"
-        Files[文件系统<br/>reports/*.md]
-        Config[配置文件<br/>config.ts]
+        Files[文件系统 reports/*.md]
+        Config[配置文件 config.ts]
     end
     
     CLI --> Graph
@@ -255,8 +255,8 @@ graph TB
     subgraph "Quantitative Analyst"
         Input2[输入: State + marketData] --> Build[构建 Prompt]
         
-        Build --> Prompt1[系统 Prompt<br/>分析师角色]
-        Build --> Prompt2[数据 Prompt<br/>技术指标+新闻]
+        Build --> Prompt1[系统 Prompt 分析师角色]
+        Build --> Prompt2[数据 Prompt 技术指标+新闻]
         
         Prompt1 --> AI{调用 Gemini}
         Prompt2 --> AI

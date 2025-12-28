@@ -21,32 +21,32 @@
 
 ```mermaid
 graph TB
-    Start([开始]) --> CLI[CLI 入口<br/>index.ts]
-    CLI --> Graph[LangGraph 工作流<br/>graph.ts]
+    Start([开始]) --> CLI[CLI 入口 index.ts]
+    CLI --> Graph[LangGraph 工作流 graph.ts]
     
-    Graph --> R[Market Researcher<br/>信息搜集员]
-    Graph --> A[Quantitative Analyst<br/>量化分析师]
-    Graph --> G[Risk Guardian<br/>风控守门员]
-    Graph --> V[Investment Advisor<br/>投资顾问]
+    Graph --> R[Market Researcher 信息搜集员]
+    Graph --> A[Quantitative Analyst 量化分析师]
+    Graph --> G[Risk Guardian 风控守门员]
+    Graph --> V[Investment Advisor 投资顾问]
     
-    R --> |并行执行| YF[Yahoo Finance API<br/>获取市场数据]
-    R --> |并行执行| TV[Tavily API<br/>搜索新闻]
+    R --> |并行执行| YF[Yahoo Finance API 获取市场数据]
+    R --> |并行执行| TV[Tavily API 搜索新闻]
     
-    YF --> |价格数据| RSI[RSI 计算<br/>14日相对强弱]
-    YF --> |价格数据| MA[MA200 计算<br/>200日均线]
-    YF --> |价格数据| WC[周度变化<br/>涨跌幅计算]
+    YF --> |价格数据| RSI[RSI 计算 14日相对强弱]
+    YF --> |价格数据| MA[MA200 计算 200日均线]
+    YF --> |价格数据| WC[周度变化 涨跌幅计算]
     
-    RSI --> State1[State 更新<br/>marketData]
+    RSI --> State1[State 更新 marketData]
     MA --> State1
     WC --> State1
     TV --> |新闻摘要| State1
     
     State1 --> A
     
-    A --> |使用| Gemini[Google Gemini AI<br/>情绪分析]
-    A --> |备用| Rule1[规则引擎<br/>技术指标评分]
+    A --> |使用| Gemini[Google Gemini AI 情绪分析]
+    A --> |备用| Rule1[规则引擎 技术指标评分]
     
-    Gemini --> State2[State 更新<br/>sentimentScore]
+    Gemini --> State2[State 更新 sentimentScore]
     Rule1 -.-> State2
     
     State2 --> G
@@ -56,21 +56,21 @@ graph TB
     G --> |纯代码逻辑| Risk3[波动检查]
     G --> |纯代码逻辑| Risk4[情绪检查]
     
-    Risk1 --> State3[State 更新<br/>riskLevel]
+    Risk1 --> State3[State 更新 riskLevel]
     Risk2 --> State3
     Risk3 --> State3
     Risk4 --> State3
     
     State3 --> V
     
-    V --> |使用| Gemini2[Google Gemini AI<br/>报告生成]
-    V --> |备用| Rule2[规则引擎<br/>模板报告]
+    V --> |使用| Gemini2[Google Gemini AI 报告生成]
+    V --> |备用| Rule2[规则引擎 模板报告]
     
-    Gemini2 --> State4[State 更新<br/>finalReport]
+    Gemini2 --> State4[State 更新 finalReport]
     Rule2 -.-> State4
     
     State4 --> Output[输出到终端]
-    State4 --> Save[保存报告<br/>reports/]
+    State4 --> Save[保存报告 reports/]
     
     Output --> End([结束])
     Save --> End
@@ -117,24 +117,24 @@ sequenceDiagram
         R->>R: 格式化新闻摘要
     end
     
-    R-->>Graph: 更新State<br/>(marketData, newsSummary)
+    R-->>Graph: 更新State (marketData, newsSummary)
     
     Graph->>A: 启动量化分析
     A->>AI: 发送市场数据+新闻
     AI-->>A: 返回情绪分数+分析
-    A-->>Graph: 更新State<br/>(sentimentScore)
+    A-->>Graph: 更新State (sentimentScore)
     
     Graph->>G: 启动风险评估
     G->>G: RSI规则检查
     G->>G: 趋势规则检查
     G->>G: 波动规则检查
     G->>G: 计算风险等级
-    G-->>Graph: 更新State<br/>(riskLevel)
+    G-->>Graph: 更新State (riskLevel)
     
     Graph->>V: 启动报告生成
     V->>AI: 发送完整分析数据
     AI-->>V: 返回投资建议报告
-    V-->>Graph: 更新State<br/>(finalReport)
+    V-->>Graph: 更新State (finalReport)
     
     Graph->>CLI: 返回最终结果
     CLI->>User: 显示报告
@@ -145,7 +145,7 @@ sequenceDiagram
 
 ```mermaid
 mindmap
-  root((Nasdaq AI-Quant<br/>Agent System))
+  root((Nasdaq AI-Quant Agent System))
     Market Researcher
       数据源
         Yahoo Finance
@@ -257,7 +257,7 @@ mindmap
 
 ### 技术栈
 
-- **Runtime**: Node.js v20+ (TypeScript)
+- **Runtime**: Node.js >= 22.0.0 (TypeScript)
 - **AI 框架**: @langchain/langgraph, @langchain/core
 - **LLM**: Google Gemini (通过 @langchain/google-genai)
 - **数据源**:
@@ -269,8 +269,8 @@ mindmap
 
 ### 1. 环境要求
 
-- Node.js >= 20.0.0
-- npm 或 yarn
+- Node.js >= 22.0.0
+- npm >= 9.0.0
 
 ### 2. 安装依赖
 
