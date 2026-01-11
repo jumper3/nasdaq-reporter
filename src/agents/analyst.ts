@@ -152,6 +152,10 @@ ${newsSummary}
 
 /**
  * 基于技术指标计算备用情绪分数
+ * 
+ * 语义：0=极度恐惧，50=中性，100=极度贪婪
+ * - 超买(RSI>70) → 市场贪婪 → 高分
+ * - 超卖(RSI<30) → 市场恐惧 → 低分
  */
 function calculateFallbackSentiment(marketData: AgentState['marketData']): number {
   if (!marketData) return 50;
@@ -159,19 +163,23 @@ function calculateFallbackSentiment(marketData: AgentState['marketData']): numbe
   let score = 50; // 基础分数
 
   // RSI 影响 (-20 到 +20)
+  // 修正方向：超买=贪婪(+), 超卖=恐惧(-)
   if (marketData.rsi_14 > 70) {
-    score -= 20; // 超买，降低分数
+    score += 20; // 超买 → 市场贪婪
   } else if (marketData.rsi_14 < 30) {
-    score += 20; // 超卖，提高分数
+    score -= 20; // 超卖 → 市场恐惧
   } else {
-    score += (marketData.rsi_14 - 50) * 0.4; // 中性区间
+    // 中性区间：RSI 50=中性，RSI 60=略贪婪，RSI 40=略恐惧
+    score += (marketData.rsi_14 - 50) * 0.4;
   }
 
   // 趋势影响 (-15 到 +15)
+  // 价格高于均线=乐观，价格低于均线=悲观
   const trendDiff = (marketData.currentPrice / marketData.ma_200 - 1) * 100;
   score += Math.max(-15, Math.min(15, trendDiff * 1.5));
 
   // 周涨跌幅影响 (-15 到 +15)
+  // 上涨=乐观，下跌=悲观
   score += Math.max(-15, Math.min(15, marketData.price_change_1w * 3));
 
   return Math.round(Math.max(0, Math.min(100, score)));

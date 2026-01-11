@@ -37,29 +37,38 @@ export async function searchMarketNews(
       score: number;
     }> = [];
 
-    // 并行执行所有搜索
-    const searchPromises = queries.map(async (query) => {
+    // 串行执行搜索，避免触发 API 速率限制
+    // Tavily 免费 tier 有频率限制，串行调用更安全
+    for (const query of queries) {
       console.log(`  搜索: "${query}"`);
-      const result = await tvly.search(query, {
-        maxResults,
-        searchDepth: 'basic',
-        includeAnswer: false,
-        includeImages: false,
-      });
       
-      return result.results.map(r => ({
-        query,
-        title: r.title,
-        content: r.content,
-        url: r.url,
-        score: r.score,
-      }));
-    });
-
-    const searchResults = await Promise.all(searchPromises);
-    
-    // 合并所有结果
-    searchResults.forEach(results => allResults.push(...results));
+      try {
+        const result = await tvly.search(query, {
+          maxResults,
+          searchDepth: 'basic',
+          includeAnswer: false,
+          includeImages: false,
+        });
+        
+        const formattedResults = result.results.map(r => ({
+          query,
+          title: r.title,
+          content: r.content,
+          url: r.url,
+          score: r.score,
+        }));
+        
+        allResults.push(...formattedResults);
+        
+        // 在请求之间添加延迟，避免触发速率限制
+        if (queries.indexOf(query) < queries.length - 1) {
+          await new Promise(resolve => setTimeout(resolve, 500));
+        }
+      } catch (searchError) {
+        console.warn(`  搜索 "${query}" 失败:`, searchError);
+        // 单个查询失败不影响其他查询
+      }
+    }
 
     console.log(`共找到 ${allResults.length} 条新闻`);
 
